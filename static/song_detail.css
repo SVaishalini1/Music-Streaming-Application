@@ -1,0 +1,12 @@
+
+    /* Pulse effect for the play button */
+.play-btn-pulse {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        padding: 20px;
+        transition: transform 0.3s ease;
+}
+.play-btn-pulse:hover {
+        transform: scale(1.1);
+        background: rgba(255, 255, 255, 0.3);
+}

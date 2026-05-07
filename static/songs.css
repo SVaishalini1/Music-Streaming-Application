@@ -1,0 +1,78 @@
+.song-card {
+    position: relative;
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 12px;
+    background-color: #2a2a2a !important; /* Slightly lighter than background */
+    overflow: hidden;
+}
+
+.song-card:hover {
+    transform: translateY(-8px); /* Lift up instead of scale zoom */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+.song-img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Forces a perfect square like album art */
+    object-fit: cover; 
+    border-radius: 12px 12px 0 0;
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+.card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.badge-overlay {
+    position: absolute;
+    top: 10px;   
+    left: 10px;   
+    z-index: 10;  
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    border-radius: 4px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.badge-premium { background-color: #1db954; color: white; } 
+
+
+.song-card {
+    max-width: 210px; /* Prevents the card from growing too large */
+    margin: 0 auto;   /* Centers the card in its column */
+    background-color: #181818 !important; 
+    border-radius: 8px;
+    padding: 12px;    /* Adds internal "breathing room" like Spotify */
+}
+
+.song-img {
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    object-fit: cover;
+    border-radius: 6px; /* Slightly rounded corners inside the card */
+}
+
+.card-body {
+    padding: 10px 0 0 0 !important; /* Removes default Bootstrap side padding */
+}
+
+.card-title {
+    font-size: 0.85rem !important; /* Smaller text for a cleaner look */
+    margin-bottom: 2px;
+}
+
+.card-text.small {
+    font-size: 0.75rem !important;
+}
+
+.btn-sm {
+    font-size: 0.7rem;
+    padding: 5px;
+}
