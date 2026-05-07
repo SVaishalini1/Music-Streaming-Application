@@ -1,0 +1,60 @@
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-md navbar-dark bg-dark border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+     
+        
+      <span class = 'brand-gradient'>Music Streaming Application</span>
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/songs">Songs</a>
+        <a class="nav-link" href="/artists">Artists</a>
+        <a class="nav-link" href="/top10_artist">Top 10 Artists</a>
+        {% if session.get('role') == 'user' %}
+          <a class="nav-link" href="/user/{{ session.get('user_id') }}/playlist">My Playlist</a>
+        {% endif %}
+        <a class="nav-link" href="/gplaylist">Trending</a>
+        {% if session.get('role') == 'user' and subscription_type == 'Free' %}
+          <a class="nav-link" href="/subscription">Subscription</a>
+        {% endif %}
+      </div>
+
+      <div class="navbar-nav ms-auto">
+        
+        {% if not session.get('role') %}
+        <a class="nav-link" href="/signup">Sign up</a>
+        <a class="nav-link" href="/login">Log in</a>
+  
+        {% else %}
+        <!-- This section shows only when a User, Artist, or Admin is logged in -->
+          {% if show_search %}
+          <form class="d-flex me-3" action="/search" method="GET" role="search">
+            <input class="form-control me-2" type="search" name="query" placeholder="Search song..." aria-label="Search">
+            <button class="btn btn-outline-success" type="submit">Search</button>
+          </form>
+          {% endif %}
+    
+        
+    
+        <a class="nav-link btn btn-outline-danger btn-md text-white" href="/logout">Log out</a>
+        {% endif %}
+      </div>
+      
+      
+
+
+       
+    </div>
+
+    </div>
+  </div>
+</nav>
+
+

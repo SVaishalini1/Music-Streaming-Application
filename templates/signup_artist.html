@@ -1,0 +1,29 @@
+<!-- HEADER -->
+{% include "header.html" %}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="card bg-dark text-white p-4 shadow-lg rounded-4" style="width: 100%; max-width: 400px;">
+        <h3 class="text-center mb-4 text-success">Artist Registration</h3>
+        <form action="/signup/artist" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Artist/Stage Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Profile Photo URL</label>
+                <input type="url" name="photo" class="form-control" placeholder="https://..." required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success btn-lg">Register as Artist</button>
+                <a href="/signup" class="btn btn-outline-secondary">Back</a>
+            </div>
+    </form>
+    </div>
+</div>
+
+
+

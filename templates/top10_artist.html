@@ -1,0 +1,47 @@
+<!-- HEADER -->
+ {% include "header.html" %}
+
+<!-- NAVBAR -->
+{% include "navbar.html" %}
+
+
+
+<!-- BODY -->
+<div class="container mt-5" style="max-width: 800px;">
+    <h2 class="text-center mb-4 fw-bold text-uppercase tracking-wider">Top 10 Artists</h2>
+    
+    <div class="list-group shadow">
+        {% for artist in top_artists %}
+        <div class="list-group-item bg-dark text-white border-secondary d-flex align-items-center p-3 mb-2 rounded leaderboard-item">
+              
+          
+            <div class="rank-badge me-4">
+                <span class="fs-4 fw-bold text-secondary">#{{ loop.index }}</span>
+            </div>
+
+        
+            <div class="artist-img-container me-4">
+                <img src="{{ artist['photo'] }}" 
+                     class="rounded-circle leaderboard-img" 
+                     alt="{{ artist.name }}">
+            </div>
+
+            <div class="flex-grow-1">
+                <h5 class="mb-0 fw-bold">{{ artist.name }}</h5>
+                <p class="mb-0 text-secondary small">
+                    {{ artist['Total no.of Songs'] }} Songs in Library
+                </p>
+            </div>
+
+           
+            <div>
+                <a href="/artists/{{artist['artist']}}" class="btn btn-outline-primary btn-sm rounded-pill px-4">
+                    View Profile
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% include "footer.html" %}

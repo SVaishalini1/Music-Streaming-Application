@@ -1,0 +1,51 @@
+<!-- HEADER -->
+ {% include "header.html" %}
+
+<!-- NAVBAR -->
+{% include "navbar.html" %}
+
+<!-- BODY -->
+
+<div class="container-fluid px-5 mt-5">
+
+    
+   
+    <div class="row row-cols-2  row-cols-md-3 row-cols-lg-5 row-cols-xl-6 g-4">
+        {% for song in songs %}
+        <div class="col">
+           <div class="card h-100 text-white song-card">
+                
+               
+                {% if song['access'] == 'paid'%}
+                    <span class="badge-overlay badge-premium">Premium</span>
+                {% endif %}
+
+                <img src="{{ song['image'] }}" class="card-img-top song-img" alt="{{ song['title'] }}">
+                
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-truncate">{{ song['title'] }}</h5>
+                   
+                    <p class="card-text text-secondary small mb-0">By {{song['artist']}}</p>
+                    <p class="card-text text-secondary small mb-3">Album : {{song['album']}}</p>
+                    
+                    <div class="mt-auto">
+                        <a href="/songs/{{ song['song_id'] }}" class="btn btn-primary btn-sm w-100 rounded-pill"> ▶ Play</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+
+
+   
+    
+
+{% include "footer.html" %}
+
+
+</body>
+</html>

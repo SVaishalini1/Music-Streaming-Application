@@ -1,0 +1,59 @@
+<!-- HEADER -->
+{% include "header.html" %}
+
+
+<!-- NAVBAR -->
+{% include "navbar.html" %}
+
+
+
+
+
+<!-- BODY -->
+
+{% if session.get('role') == 'user' %}
+<div class="container mt-4">
+    <button class="btn btn-success rounded-pill px-4 mb-3" type="button" 
+            data-bs-toggle="collapse" data-bs-target="#createPlaylistForm" 
+            aria-expanded="false" aria-controls="createPlaylistForm">
+        <i class="bi bi-plus-lg me-2"></i> Create New Playlist
+    </button>
+
+    <div class="collapse" id="createPlaylistForm">
+        <div class="card card-body border-0 shadow-sm rounded-4 mb-4 bg-dark text-white">
+            <form action="/create_playlist" method="POST" class="row g-3 align-items-center">
+                <div class="col-md-8">
+                    <label for="playlist_name" class="visually-hidden">Playlist Name</label>
+                    <input type="text" class="form-control rounded-pill bg-secondary text-white border-0" 
+                           id="playlist_name" name="playlist_name" 
+                           placeholder="Enter playlist name" required>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill">Confirm Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endif %} 
+
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 row-cols-xl-6 g-4">
+    {% for playlist in all_user_playlist %}
+    <div class="col">
+        <div class="card h-100 text-white song-card bg-dark">
+       
+            <a href="/user/{{ playlist['user_id'] }}/playlist/{{ playlist['playlist_id'] }}/songs" style="color: white; text-decoration: none;">
+                <img src="{{ playlist['images_url'] }}" class="card-img-top song-img" alt="{{ playlist['name'] }}">
+                
+                <div class="card-body d-flex flex-column text-center">
+                    <h5 class="card-title text-truncate">{{ playlist['name'] }}</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% include "header.html" %}
+
+<div class="container d-flex flex-column align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold  brand-gradient">Music Streaming Application</h1>
+        <p class="text-secondary fs-5">Select your portal to continue</p>
+    </div>
+
+    <div class="d-grid gap-3 col-11 col-md-5 col-lg-4">
+        <a href="/signup/user" class="btn btn-outline-primary btn-lg rounded-pill py-3 shadow-sm">
+            <i class="bi bi-person-fill me-2"></i> Signup as User
+        </a>
+        <a href="/signup/artist" class="btn btn-outline-success btn-lg rounded-pill py-3 shadow-sm">
+            <i class="bi bi-mic-fill me-2"></i> Signup as Artist
+        </a>
+        <a href="/signup/admin" class="btn btn-outline-danger btn-lg rounded-pill py-3 shadow-sm">
+            <i class="bi bi-shield-lock-fill me-2"></i> Signup as Admin
+        </a>
+    </div>
+    
+    <p class="mt-4 text-secondary">Already have an account? <a href="/login" class="text-info text-decoration-none">Login</a></p>
+</div>
+
+{% include "footer.html" %}

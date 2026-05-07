@@ -1,0 +1,63 @@
+<!-- HEADER -->
+{% include "header.html" %}
+
+<!-- NAVBAR -->
+{% include "navbar.html" %}
+
+
+
+<div class="container">
+    <section class="mb-5">
+        <h3 class="fw-bold mb-4">Explore Songs</h3>
+        <div class="row row-cols-2 row-cols-md-5 g-4">
+            {% for s in explore_songs %}
+            <div class="col">
+                <a href="/songs/{{ s['song_id'] }}" class="text-decoration-none text-white">
+                    <div class="card h-100 bg-secondary bg-opacity-10 border-0 hover-lift">
+                        <img src="{{ s['image'] }}" class="card-img-top rounded-3" alt="...">
+                        <div class="card-body p-2 text-center">
+                            <h6 class="card-title text-truncate mb-0" style="color: white;">{{ s['title'] }}</h6>
+                            <small class="text-secondary">{{ s['artist'] }}</small>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <h3 class="fw-bold mb-4">Explore Artists</h3>
+        <div class="row row-cols-2 row-cols-md-5 g-4 text-center">
+            {% for a in explore_artists %}
+            <div class="col">
+                <a href="/artists/{{a['name']}}" class="text-decoration-none text-white">
+                    <div class="artist-circle mb-2 mx-auto">
+                    <img src="{{ a['photo']}}" 
+                         class="rounded-circle img-fluid shadow" style="width: 120px; height: 120px; object-fit: cover;">
+                    </div>
+                    <h6 class="fw-bold">{{ a['name'] }}</h6>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="bg-primary bg-opacity-10 p-4 rounded-4 mb-5">
+        <h3 class="fw-bold mb-4">Your Picks</h3>
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+            {% for p in your_picks %}
+            <div class="col">
+                <div class="d-flex align-items-center p-3 bg-dark rounded-3 shadow-sm border border-secondary border-opacity-25">
+                    <img src="{{ p['image'] }}" style="width: 60px; height: 60px;" class="rounded me-3">
+                    <div class="flex-grow-1">
+                        <h6 class="mb-0">{{ p['title'] }}</h6>
+                        <small class="text-secondary">{{ p['artist'] }}</small>
+                    </div>
+                    <a href="/songs/{{ p['song_id'] }}" class="btn btn-sm btn-outline-primary rounded-pill">Play</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>

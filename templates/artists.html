@@ -1,0 +1,37 @@
+<!-- HEADER -->
+ {% include "header.html" %}
+
+<!-- NAVBAR -->
+{% include "navbar.html" %}
+ 
+<!-- BODY -->
+
+<div class="container-fluid px-5 mt-5">
+   
+    <div class="row row-cols-2  row-cols-md-3 row-cols-lg-5 row-cols-xl-6 g-4">
+     
+        {% for artist in artist %}
+         <a href="/artists/{{artist['name']}}">
+        <div class="col">
+           <div class="card h-100 text-white song-card">
+                
+              <img src="{{ artist['photo'] }}" class="card-img-top song-img" alt="{{ artist['name'] }}">
+                
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-truncate">{{ artist['name'] }}</h5>
+
+                    
+                    
+                </div>
+            </div>
+        </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+
+{% include "footer.html" %}
+
+
+</body>
+</html>
